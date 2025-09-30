@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Virtual de Ropa</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div id="login-container">
+        <h1>Iniciar Sesión</h1>
+        <form id="login-form" onsubmit="return login(event)">
+            <input type="text" id="usuario" placeholder="Usuario" required />
+            <input type="password" id="clave" placeholder="Contraseña" required />
+            <button type="submit">Entrar</button>
+            <p id="login-error" style="color:red;display:none;">Usuario o contraseña incorrectos</p>
+        </form>
+    </div>
+    <div id="tienda" style="display:none;">
+        <h1>Tienda Virtual de Ropa</h1>
+        <div class="productos">
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80" alt="Remera" />
+                <h2>Remera Básica</h2>
+                <p>$3500</p>
+                <button onclick="agregarAlCarrito('Remera Básica', 3500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Pantalón" />
+                <h2>Pantalón Jeans</h2>
+                <p>$6500</p>
+                <button onclick="agregarAlCarrito('Pantalón Jeans', 6500)">Agregar al carrito</button>
+            </div>
+            <div class="producto">
+                <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&q=80" alt="Campera" />
+                <h2>Campera de Cuero</h2>
+                <p>$12000</p>
+                <button onclick="agregarAlCarrito('Campera de Cuero', 12000)">Agregar al carrito</button>
+            </div>
+        </div>
+        <div class="carrito">
+            <h2>Carrito de compras</h2>
+            <ul id="lista-carrito"></ul>
+            <p id="total">Total: $0</p>
+            <button onclick="vaciarCarrito()">Vaciar carrito</button>
+        </div>
+    </div>
+    <script src="../js/script.js"></script>
+</body>
+</html>
